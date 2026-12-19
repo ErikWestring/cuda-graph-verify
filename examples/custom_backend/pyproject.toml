@@ -1,0 +1,18 @@
+[project]
+name = "cgeval-custom-backend-example"
+version = "0.0.0"
+description = "A worked example of a cgeval trainer"
+requires-python = ">=3.12"
+dependencies = ["cuda-graph-verify"]
+
+# One line makes the trainer known to `cgeval backends` and `--trainer my_cuda_graph_trainer`.
+[project.entry-points."cgeval.backends"]
+my_cuda_graph_trainer = "my_cudagraph_trainer:MyCudaGraphTrainer"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+# Name the modules: the folder also holds tests, so setuptools cannot guess them.
+[tool.setuptools]
+py-modules = ["my_cudagraph_trainer", "template"]

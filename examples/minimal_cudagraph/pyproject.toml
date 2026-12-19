@@ -1,0 +1,18 @@
+[project]
+name = "cgeval-minimal-cudagraph-example"
+version = "0.0.0"
+description = "A minimal cgeval trainer: copy trainer.py and swap in your step"
+requires-python = ">=3.12"
+dependencies = ["cuda-graph-verify"]
+
+# One line makes the trainer known to `cgeval backends` and `--trainer my_cudagraph`.
+[project.entry-points."cgeval.backends"]
+my_cudagraph = "trainer:MinimalCudaGraph"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+# Name the modules: the folder also holds tests, so setuptools cannot guess them.
+[tool.setuptools]
+py-modules = ["trainer"]
