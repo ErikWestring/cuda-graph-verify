@@ -1,0 +1,5 @@
+{
+  "cpu_model": "AMD Ryzen 9 9950X 16-Core Processor",
+  "cpu_capability": "AVX512",
+  "torch": "2.15.0+cu132"
+}
