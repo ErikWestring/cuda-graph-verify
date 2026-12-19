@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="274" font-family="Helvetica, Arial, sans-serif">
+<rect width="590" height="274" fill="#fff"/>
+<text x="175" y="34" text-anchor="middle" font-size="14">cpu</text>
+<text x="108" y="84" text-anchor="end" font-size="14">cpu</text>
+<rect x="118" y="56" width="114" height="42" rx="6" fill="#d0d7de"/><text x="175" y="84" text-anchor="middle" fill="#fff" font-size="16" font-weight="600">-</text>
+<rect x="236" y="56" width="114" height="42" rx="6" fill="#2da44e"/><text x="293" y="84" text-anchor="middle" fill="#fff" font-size="16" font-weight="600">0.291</text>
+<rect x="354" y="56" width="114" height="42" rx="6" fill="#2da44e"/><text x="411" y="84" text-anchor="middle" fill="#fff" font-size="16" font-weight="600">0.291</text>
+<rect x="472" y="56" width="114" height="42" rx="6" fill="#2da44e"/><text x="529" y="84" text-anchor="middle" fill="#fff" font-size="16" font-weight="600">0.291</text>
+<text x="293" y="34" text-anchor="middle" font-size="14">eager_gpu</text>
+<text x="108" y="130" text-anchor="end" font-size="14">eager_gpu</text>
+<rect x="118" y="102" width="114" height="42" rx="6" fill="#2da44e"/><text x="175" y="130" text-anchor="middle" fill="#fff" font-size="16" font-weight="600">0.291</text>
+<rect x="236" y="102" width="114" height="42" rx="6" fill="#d0d7de"/><text x="293" y="130" text-anchor="middle" fill="#fff" font-size="16" font-weight="600">-</text>
+<rect x="354" y="102" width="114" height="42" rx="6" fill="#2da44e"/><text x="411" y="130" text-anchor="middle" fill="#fff" font-size="16" font-weight="600">0.0129</text>
+<rect x="472" y="102" width="114" height="42" rx="6" fill="#2da44e"/><text x="529" y="130" text-anchor="middle" fill="#fff" font-size="16" font-weight="600">0.283</text>
+<text x="411" y="34" text-anchor="middle" font-size="14">cudagraph</text>
+<text x="108" y="176" text-anchor="end" font-size="14">cudagraph</text>
+<rect x="118" y="148" width="114" height="42" rx="6" fill="#2da44e"/><text x="175" y="176" text-anchor="middle" fill="#fff" font-size="16" font-weight="600">0.291</text>
+<rect x="236" y="148" width="114" height="42" rx="6" fill="#2da44e"/><text x="293" y="176" text-anchor="middle" fill="#fff" font-size="16" font-weight="600">0.0129</text>
+<rect x="354" y="148" width="114" height="42" rx="6" fill="#d0d7de"/><text x="411" y="176" text-anchor="middle" fill="#fff" font-size="16" font-weight="600">-</text>
+<rect x="472" y="148" width="114" height="42" rx="6" fill="#2da44e"/><text x="529" y="176" text-anchor="middle" fill="#fff" font-size="16" font-weight="600">0.283</text>
+<text x="529" y="34" text-anchor="middle" font-size="14">vectorized</text>
+<text x="108" y="222" text-anchor="end" font-size="14">vectorized</text>
+<rect x="118" y="194" width="114" height="42" rx="6" fill="#2da44e"/><text x="175" y="222" text-anchor="middle" fill="#fff" font-size="16" font-weight="600">0.291</text>
+<rect x="236" y="194" width="114" height="42" rx="6" fill="#2da44e"/><text x="293" y="222" text-anchor="middle" fill="#fff" font-size="16" font-weight="600">0.283</text>
+<rect x="354" y="194" width="114" height="42" rx="6" fill="#2da44e"/><text x="411" y="222" text-anchor="middle" fill="#fff" font-size="16" font-weight="600">0.283</text>
+<rect x="472" y="194" width="114" height="42" rx="6" fill="#d0d7de"/><text x="529" y="222" text-anchor="middle" fill="#fff" font-size="16" font-weight="600">-</text>
+<text x="295" y="264" text-anchor="middle" font-size="12" fill="#57606a">one-step err / derived bound, row trainer vs column trainer; green passes at 1.0 or less</text>
+</svg>
