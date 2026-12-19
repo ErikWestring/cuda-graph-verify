@@ -1,0 +1,31 @@
+# The Nanda et al. grokking setup: a + b mod 113, one layer, 128-wide, 4 heads, 512-unit MLP.
+# Constants from the reference trainer's config defaults (see docs/method/pinned_source_excerpts.md).
+[model]
+p = 113
+d_model = 128
+n_heads = 4
+d_mlp = 512
+depth = 1
+
+[optim]
+lr = 1e-3
+beta1 = 0.9
+beta2 = 0.98
+eps = 1e-8
+weight_decay = 1.0
+# the source's weight-decay spike: 6x the decay from memorization until 500 steps after grokking
+wd_spike_multiplier = 6.0
+
+[run]
+train_fraction = 0.3
+# Sized to the CPU time budget (2 h at most for the CPU stages). The goal is the
+# error level between trainers, not grokking, so a short run is enough. Smokes on a loaded machine,
+# 8 seeds: S1 0.75 s/step, S3 1.5 s/step, S5 0.46 s/step, S6 about as much as S1, so about 3 s per
+# step in all: 1000 steps is under 1 h, 5000 steps was over 4 h. 8 seeds is the floor: the S3
+# leakage canary replaces trainer 7, so fewer seeds cannot run it.
+n_steps = 1000
+n_seeds = 8
+metrics_every_steps = 100
+# The source's vectorized trainer flushes every 10,000 steps; 1000 here moves
+# metrics to host more often, which changes copy cadence only, never the trained values.
+flush_every_steps = 1000
