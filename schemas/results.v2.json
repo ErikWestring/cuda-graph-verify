@@ -1,0 +1,540 @@
+{
+  "$defs": {
+    "BitCheck": {
+      "additionalProperties": false,
+      "description": "An owed pair's worst ULP distance per part; zero everywhere means bit-identical.",
+      "properties": {
+        "metrics_max_ulp": {
+          "minimum": 0,
+          "title": "Metrics Max Ulp",
+          "type": "integer"
+        },
+        "weights_max_ulp": {
+          "minimum": 0,
+          "title": "Weights Max Ulp",
+          "type": "integer"
+        },
+        "optimizer_max_ulp": {
+          "minimum": 0,
+          "title": "Optimizer Max Ulp",
+          "type": "integer"
+        },
+        "first_difference": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "First Difference"
+        }
+      },
+      "required": [
+        "metrics_max_ulp",
+        "weights_max_ulp",
+        "optimizer_max_ulp",
+        "first_difference"
+      ],
+      "title": "BitCheck",
+      "type": "object"
+    },
+    "Calibration": {
+      "additionalProperties": false,
+      "description": "The CPU rerun result and the short A/A onset agreement (None when no GPU reference ran).",
+      "properties": {
+        "cpu_rerun_max_ulp": {
+          "title": "Cpu Rerun Max Ulp",
+          "type": "integer"
+        },
+        "aa_onset_loa": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LimitsOfAgreement"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "n_probe_seeds": {
+          "title": "N Probe Seeds",
+          "type": "integer"
+        },
+        "n_onset_pairs": {
+          "title": "N Onset Pairs",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cpu_rerun_max_ulp",
+        "aa_onset_loa",
+        "n_probe_seeds",
+        "n_onset_pairs"
+      ],
+      "title": "Calibration",
+      "type": "object"
+    },
+    "EnvRecord": {
+      "additionalProperties": false,
+      "description": "Where and how a run was measured; written to ``env.json`` and embedded in the results.",
+      "properties": {
+        "gpu_name": {
+          "minLength": 1,
+          "title": "Gpu Name",
+          "type": "string"
+        },
+        "gpu_uuid_hash": {
+          "minLength": 1,
+          "title": "Gpu Uuid Hash",
+          "type": "string"
+        },
+        "driver_version": {
+          "minLength": 1,
+          "title": "Driver Version",
+          "type": "string"
+        },
+        "cuda_version": {
+          "minLength": 1,
+          "title": "Cuda Version",
+          "type": "string"
+        },
+        "torch_version": {
+          "minLength": 1,
+          "title": "Torch Version",
+          "type": "string"
+        },
+        "cublas_workspace": {
+          "title": "Cublas Workspace",
+          "type": "string"
+        },
+        "deterministic_algorithms": {
+          "title": "Deterministic Algorithms",
+          "type": "boolean"
+        },
+        "tf32_matmul": {
+          "title": "Tf32 Matmul",
+          "type": "boolean"
+        },
+        "tf32_cudnn": {
+          "title": "Tf32 Cudnn",
+          "type": "boolean"
+        },
+        "cpu_model": {
+          "minLength": 1,
+          "title": "Cpu Model",
+          "type": "string"
+        },
+        "threads": {
+          "exclusiveMinimum": 0,
+          "title": "Threads",
+          "type": "integer"
+        },
+        "python_version": {
+          "minLength": 1,
+          "title": "Python Version",
+          "type": "string"
+        },
+        "git_commit": {
+          "minLength": 1,
+          "title": "Git Commit",
+          "type": "string"
+        },
+        "clocks_locked": {
+          "title": "Clocks Locked",
+          "type": "boolean"
+        },
+        "other_compute_pids": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Other Compute Pids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "gpu_name",
+        "gpu_uuid_hash",
+        "driver_version",
+        "cuda_version",
+        "torch_version",
+        "cublas_workspace",
+        "deterministic_algorithms",
+        "tf32_matmul",
+        "tf32_cudnn",
+        "cpu_model",
+        "threads",
+        "python_version",
+        "git_commit",
+        "clocks_locked",
+        "other_compute_pids"
+      ],
+      "title": "EnvRecord",
+      "type": "object"
+    },
+    "Interval": {
+      "additionalProperties": false,
+      "description": "A two-sided interval at ``level`` and how it was built.",
+      "properties": {
+        "lo": {
+          "title": "Lo",
+          "type": "number"
+        },
+        "hi": {
+          "title": "Hi",
+          "type": "number"
+        },
+        "level": {
+          "title": "Level",
+          "type": "number"
+        },
+        "method": {
+          "$ref": "#/$defs/IntervalMethod"
+        }
+      },
+      "required": [
+        "lo",
+        "hi",
+        "level",
+        "method"
+      ],
+      "title": "Interval",
+      "type": "object"
+    },
+    "IntervalMethod": {
+      "description": "How an interval was built.",
+      "enum": [
+        "hodges_lehmann_exact_signed_rank",
+        "bca_cluster_bootstrap",
+        "student_t",
+        "bland_altman_limit_ci",
+        "not_computed"
+      ],
+      "title": "IntervalMethod",
+      "type": "string"
+    },
+    "LimitsOfAgreement": {
+      "additionalProperties": false,
+      "description": "Bias and limits ``bias +- half_width`` of paired differences, each limit with its CI.",
+      "properties": {
+        "bias": {
+          "title": "Bias",
+          "type": "number"
+        },
+        "lower": {
+          "title": "Lower",
+          "type": "number"
+        },
+        "upper": {
+          "title": "Upper",
+          "type": "number"
+        },
+        "half_width": {
+          "title": "Half Width",
+          "type": "number"
+        },
+        "lower_ci": {
+          "$ref": "#/$defs/Interval"
+        },
+        "upper_ci": {
+          "$ref": "#/$defs/Interval"
+        },
+        "n": {
+          "title": "N",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "bias",
+        "lower",
+        "upper",
+        "half_width",
+        "lower_ci",
+        "upper_ci",
+        "n"
+      ],
+      "title": "LimitsOfAgreement",
+      "type": "object"
+    },
+    "OpCheck": {
+      "additionalProperties": false,
+      "description": "One report row per op: the measured difference against its margin and the sensitivity.",
+      "properties": {
+        "op": {
+          "title": "Op",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/OpKind"
+        },
+        "n": {
+          "title": "N",
+          "type": "integer"
+        },
+        "measured_max_rel": {
+          "title": "Measured Max Rel",
+          "type": "number"
+        },
+        "margin_rel": {
+          "title": "Margin Rel",
+          "type": "number"
+        },
+        "bug_effect_min_rel": {
+          "title": "Bug Effect Min Rel",
+          "type": "number"
+        },
+        "bug_ratio": {
+          "title": "Bug Ratio",
+          "type": "number"
+        },
+        "noise_ratio": {
+          "title": "Noise Ratio",
+          "type": "number"
+        },
+        "outcome": {
+          "$ref": "#/$defs/OpOutcome"
+        }
+      },
+      "required": [
+        "op",
+        "kind",
+        "n",
+        "measured_max_rel",
+        "margin_rel",
+        "bug_effect_min_rel",
+        "bug_ratio",
+        "noise_ratio",
+        "outcome"
+      ],
+      "title": "OpCheck",
+      "type": "object"
+    },
+    "OpChecks": {
+      "additionalProperties": false,
+      "description": "Every op row of one device; the artefact S2 publishes for the report.",
+      "properties": {
+        "device": {
+          "title": "Device",
+          "type": "string"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/OpCheck"
+          },
+          "title": "Checks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "device",
+        "checks"
+      ],
+      "title": "OpChecks",
+      "type": "object"
+    },
+    "OpKind": {
+      "description": "One margin formula per kind.",
+      "enum": [
+        "inner_product",
+        "softmax",
+        "log_softmax",
+        "adamw",
+        "exact"
+      ],
+      "title": "OpKind",
+      "type": "string"
+    },
+    "OpOutcome": {
+      "description": "The verdict on one op (ADR-0002 points 5 and 7).",
+      "enum": [
+        "within",
+        "assumption_violated",
+        "exceeded",
+        "too_tight",
+        "vacuous"
+      ],
+      "title": "OpOutcome",
+      "type": "string"
+    },
+    "ParityCell": {
+      "additionalProperties": false,
+      "description": "One cell of the bit-parity matrix (FR-9).\n\n``against == trainer`` is the trainer's own rerun. ``check`` is None when the two trainers\nhave different arithmetic keys and owe no parity; an own rerun always owes it.",
+      "properties": {
+        "trainer": {
+          "pattern": "[a-z][a-z0-9_]*",
+          "title": "Trainer",
+          "type": "string"
+        },
+        "against": {
+          "pattern": "[a-z][a-z0-9_]*",
+          "title": "Against",
+          "type": "string"
+        },
+        "check": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BitCheck"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "trainer",
+        "against",
+        "check"
+      ],
+      "title": "ParityCell",
+      "type": "object"
+    },
+    "Stage": {
+      "description": "The eval train, ordered by value; cheap stages gate expensive ones.\n\n5 to 7 are unused: a person reads training runs (ADR-0021), and ``cgeval bench`` measures speed.",
+      "enum": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        8
+      ],
+      "title": "Stage",
+      "type": "integer"
+    },
+    "StageVerdict": {
+      "additionalProperties": false,
+      "description": "One row of the stage x backend table; ``backend`` is None for a global stage.",
+      "properties": {
+        "stage": {
+          "$ref": "#/$defs/Stage"
+        },
+        "backend": {
+          "anyOf": [
+            {
+              "pattern": "[a-z][a-z0-9_]*",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Backend"
+        },
+        "verdict": {
+          "$ref": "#/$defs/Verdict"
+        },
+        "measured": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Measured",
+          "type": "object"
+        },
+        "thresholds": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Thresholds",
+          "type": "object"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "duration_s": {
+          "title": "Duration S",
+          "type": "number"
+        },
+        "parity_cells": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ParityCell"
+          },
+          "title": "Parity Cells",
+          "type": "array"
+        }
+      },
+      "required": [
+        "stage",
+        "backend",
+        "verdict",
+        "measured",
+        "thresholds",
+        "reason",
+        "duration_s"
+      ],
+      "title": "StageVerdict",
+      "type": "object"
+    },
+    "Verdict": {
+      "description": "The outcome of one stage for one lane.",
+      "enum": [
+        "pass",
+        "fail",
+        "skipped_upstream_red",
+        "not_applicable"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Everything a reader needs: verdicts, calibration, op checks.\n\n``op_checks`` holds one entry per device.",
+  "properties": {
+    "schema_version": {
+      "const": "2",
+      "default": "2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "spec_digest": {
+      "title": "Spec Digest",
+      "type": "string"
+    },
+    "env": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EnvRecord"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "calibration": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Calibration"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "op_checks": {
+      "items": {
+        "$ref": "#/$defs/OpChecks"
+      },
+      "title": "Op Checks",
+      "type": "array"
+    },
+    "verdicts": {
+      "items": {
+        "$ref": "#/$defs/StageVerdict"
+      },
+      "title": "Verdicts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "spec_digest",
+    "env",
+    "calibration",
+    "op_checks",
+    "verdicts"
+  ],
+  "title": "ResultsV2",
+  "type": "object"
+}
