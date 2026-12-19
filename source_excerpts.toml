@@ -1,0 +1,288 @@
+commit = "1db9f078f0c0a9648424fa783a3f2af7ac2e4ce4"
+
+[[excerpt]]
+target = "src/cgeval/core/_src_model.py"
+source = "src/grokking/model.py"
+first = 11
+last = 95
+sha256 = "5611b249f88cadb24a4e7a57cf86c0b91ff42913ed4d23fd2370e60f2ea0f1ad"
+
+[[excerpt]]
+target = "src/cgeval/core/_src_train_optim.py"
+source = "src/grokking/train.py"
+first = 58
+last = 138
+sha256 = "57d71a95a97fe62e9ffb314c62f92ea460f1a8d46c1094d12eb97c2749d5fda2"
+
+[[excerpt]]
+target = "src/cgeval/core/_src_onehot_embed.py"
+source = "src/grokking/runtimes/cudagraph/onehot_embed.py"
+first = 20
+last = 118
+sha256 = "c99a0ca90dfaabfa30138f68261bad32d1bf5e3ac890d630c5920db7cb6cf7c2"
+
+[[excerpt]]
+target = "src/cgeval/core/_src_vectorized.py"
+source = "src/grokking/runtimes/cudagraph/vectorized.py"
+first = 464
+last = 723
+sha256 = "ffa64eeb69bb01d7e007fff61955517e430f58ff32e0590c1c3ba2bc85aa6081"
+
+[[excerpt]]
+target = "src/cgeval/core/_src_fsm.py"
+source = "src/grokking/runtimes/cudagraph/fsm.py"
+first = 44
+last = 232
+sha256 = "253b31cc70e22e479f4ef5645f99f9bf695bb89a66b334113668e30fa65ea17a"
+
+[[excerpt]]
+target = "src/cgeval/core/_src_vectorized.py"
+source = "src/grokking/runtimes/cudagraph/vectorized.py"
+first = 146
+last = 250
+sha256 = "08c3c821accaf1cbf33be6b8b52ad68f53d4fdb45462502e8e99e772c3d7d994"
+
+[[excerpt]]
+target = "src/cgeval/core/_src_vectorized.py"
+source = "src/grokking/runtimes/cudagraph/vectorized.py"
+first = 82
+last = 139
+sha256 = "0d4c590836b65823e44d6c251c5602c956848eed3e8318a1c6c19691cad39e51"
+
+[[excerpt]]
+target = "src/cgeval/core/_src_vectorized.py"
+source = "src/grokking/runtimes/cudagraph/vectorized.py"
+first = 725
+last = 863
+sha256 = "68cae944db9b18aa7628ffca952eb05186e936d733734c6f1b459c3928a8786b"
+
+[[excerpt]]
+target = "src/cgeval/adapters/_src_train_loop.py"
+source = "src/grokking/train.py"
+first = 25
+last = 56
+sha256 = "1575b81d6cd663373f1b35073cc70dd28751983f4a6fb838feb0d5dd2239c07c"
+
+[[excerpt]]
+target = "src/cgeval/adapters/_src_train_loop.py"
+source = "src/grokking/train.py"
+first = 141
+last = 322
+sha256 = "93a8348438db9206ac8dc577a943f9f195a2c6b6a45a764703ade6e5bd47daec"
+
+[[excerpt]]
+target = "src/cgeval/core/_src_data.py"
+source = "src/grokking/data.py"
+first = 12
+last = 29
+sha256 = "89d6b26e8d76bef93a7eee29f6d1a2b4a7bac1367bfe64c31e4a4aeba2c6ac47"
+
+[[excerpt]]
+target = "src/cgeval/core/_src_data.py"
+source = "src/grokking/data.py"
+first = 119
+last = 206
+sha256 = "2d70f47062a5451ee50d928d83f4d05c7d93f17212efe87113aabc24b2b7c0e1"
+
+[[excerpt]]
+target = "src/cgeval/core/_src_data.py"
+source = "src/grokking/data_verify.py"
+first = 46
+last = 80
+sha256 = "b823d4778f4acb8499a3bad9dbfad0cb59744185ca302a7019508634c7ad21d4"
+
+[[excerpt]]
+target = "src/cgeval/core/_src_onehot_embed.py"
+source = "src/grokking/runtimes/cudagraph/onehot_embed.py"
+first = 121
+last = 141
+sha256 = "d4aa385ecbce9f4cff29313f96f47b7b3f9935508e5c1b10bab9fc3daecfda1b"
+
+[[excerpt]]
+target = "src/cgeval/core/_src_model.py"
+source = "src/grokking/model.py"
+first = 118
+last = 125
+sha256 = "1ebbbacf733e11c1b8d35ed02b43cfad1f93165b92583e414cb9c0262d28fcaa"
+
+[[excerpt]]
+target = "src/cgeval/adapters/_src_capture.py"
+source = "src/grokking/runtimes/cudagraph/capture.py"
+first = 42
+last = 573
+sha256 = "5aa00d10abd7a592ee1684a2f06e7085f4c4498dc28a8b12a81f2ab12768d444"
+
+[[excerpt]]
+target = "src/cgeval/adapters/_src_trainer.py"
+source = "src/grokking/runtimes/cudagraph/trainer.py"
+first = 45
+last = 247
+sha256 = "20e4dc32cf32c308fae4f815de69c439d58e3aaaf021880dc46da193bedabe26"
+
+[[excerpt]]
+target = "src/cgeval/adapters/_src_async.py"
+source = "src/grokking/runtimes/cudagraph/trainer_zero_cpu.py"
+first = 55
+last = 125
+sha256 = "8c73304d34896581d68a5d01f576d3df43c6269928c93a75fc71f4ea7f645529"
+
+[[excerpt]]
+target = "src/cgeval/adapters/_src_vec_capture.py"
+source = "src/grokking/runtimes/cudagraph/vectorized.py"
+first = 76
+last = 80
+sha256 = "cd7992c5f9cc296d0d795e301f1f4a6bf6302e4e4f3818addfc978f908ab35bd"
+
+[[excerpt]]
+target = "src/cgeval/adapters/_src_vec_capture.py"
+source = "src/grokking/runtimes/cudagraph/vectorized.py"
+first = 255
+last = 458
+sha256 = "cbef877d5e4c7068493b1b213633cd89f32f6c5a58b530762cf674fde536f658"
+
+[[excerpt]]
+target = "src/cgeval/adapters/_src_vec_capture.py"
+source = "src/grokking/runtimes/cudagraph/vectorized.py"
+first = 866
+last = 885
+sha256 = "b1715c13115ebf974b1e53ca960677408312f2110de1f25d35896e3f6777b50c"
+
+[[excerpt]]
+target = "src/cgeval/adapters/_src_vec_capture.py"
+source = "src/grokking/runtimes/cudagraph/vectorized.py"
+first = 888
+last = 996
+sha256 = "cc8441447094a83af556674d7a3c625b31d2d211e28490855b9df1af62dbd719"
+
+[[excerpt]]
+target = "src/cgeval/core/_src_fourier.py"
+source = "src/grokking/scaled/number_fourier.py"
+first = 17
+last = 17
+sha256 = "2d6fe4a467039cdfde8508e833a8ca40b6d30b559ca19db6f8fc6caab33b4fd7"
+
+[[excerpt]]
+target = "src/cgeval/core/_src_fourier.py"
+source = "src/grokking/scaled/number_fourier.py"
+first = 30
+last = 35
+sha256 = "de6fc69987df62970c46096681d8d9fff8a9e2d8a852734af0bc7f5c8695c5bf"
+
+[[excerpt]]
+target = "src/cgeval/core/_src_drift.py"
+source = "src/grokking/validation/drift.py"
+first = 25
+last = 73
+sha256 = "80a9116003ec7a6184873dd62e842e42b639efcec565a3f0aa133d5d4208372f"
+
+[[excerpt]]
+target = "src/cgeval/core/_src_final_drift.py"
+source = "src/grokking/validation/final_drift.py"
+first = 21
+last = 131
+sha256 = "e8894a2006610732e475d55a0e90e188e4b74b926bf6afee58633d1114c63afb"
+
+[[excerpt]]
+target = "src/cgeval/core/_src_matrices.py"
+source = "src/grokking/runtimes/bedrock/matrices.py"
+first = 7
+last = 7
+sha256 = "ce0f6802037b6faf0b63661119f9a5c5e51fe4a644cbb7d0935d9fe32820ad6b"
+
+[[excerpt]]
+target = "src/cgeval/core/_src_preflight.py"
+source = "src/grokking/validation/preflight.py"
+first = 22
+last = 180
+sha256 = "71ec710dc8b531cb41f4d3edf5681dcc94e9ea5b49300866c2b2dd2d0a975783"
+
+[[excerpt]]
+target = "src/cgeval/core/_src_thresholds.py"
+source = "src/grokking/validation/thresholds.py"
+first = 21
+last = 129
+sha256 = "29ce1ac0a4c425ab439ef255aae4ed476170a590caa92af81315c41a0dbd8c06"
+
+[[excerpt]]
+target = "src/cgeval/core/_src_leakage.py"
+source = "src/grokking/validation/leakage.py"
+first = 29
+last = 148
+sha256 = "4d2e368ba99edc0b337ac7f89dc3b1cdec1ae77da073e58a494e791927749e36"
+
+[[excerpt]]
+target = "src/cgeval/core/_src_neuron_spectrum.py"
+source = "src/grokking/spectral/neuron.py"
+first = 14
+last = 132
+sha256 = "9ad59bdccbc9875e804c421ad16ee678e1f6d40f7dd4ff8337abdff9e5528798"
+
+[[excerpt]]
+target = "src/cgeval/core/_src_neuron_spectrum.py"
+source = "src/grokking/analysis/analyses/nlm_geometry_stats.py"
+first = 23
+last = 23
+sha256 = "f64325bf52945d1195dc93c4d309b03d625aff4945d2add7c59d207a3872953b"
+
+[[excerpt]]
+target = "src/cgeval/adapters/_src_gpu_preflight.py"
+source = "src/grokking/infra/gpu_preflight.py"
+first = 20
+last = 112
+sha256 = "270b28a1cf057175c25050966d85d3f5181a8bc43b73d97dc62e6c2f73f472f0"
+
+[[excerpt]]
+target = "src/cgeval/core/_src_spectral_rows.py"
+source = "src/grokking/spectral/rows.py"
+first = 13
+last = 136
+sha256 = "b3eb9a1d30e90d3ad82e7fb7b0c3ac8d703bb148c8bcafc6494f077e8d50d6d4"
+
+[[excerpt]]
+target = "src/cgeval/core/_src_tracker.py"
+source = "src/grokking/spectral/tracker.py"
+first = 13
+last = 158
+sha256 = "028974e6c9eb59b209e24956b1221d96e5118dab3e21df5ac10e26dc2502f093"
+
+[[excerpt]]
+target = "src/cgeval/adapters/_src_resume_state.py"
+source = "src/grokking/runtimes/cudagraph/resume_state.py"
+first = 27
+last = 147
+sha256 = "8707991fe11dfe4ff536313906439015371e795b0c5e4284258e3a1de42909e1"
+
+[[excerpt]]
+target = "src/cgeval/adapters/_src_vec_trainer.py"
+source = "src/grokking/runtimes/cudagraph/vectorized.py"
+first = 999
+last = 1510
+sha256 = "458c6255632d920153a907256c05962f117b5f740e5395c54191f4e1bec2aa2d"
+
+[[excerpt]]
+target = "src/cgeval/adapters/_src_async.py"
+source = "src/grokking/runtimes/cudagraph/trainer_zero_cpu.py"
+first = 46
+last = 53
+sha256 = "b39a9754ccd5b2de20f3b61335bc6eb82f38c84ebe8d39105c3356f9c02181e8"
+
+[[excerpt]]
+target = "src/cgeval/adapters/_src_async.py"
+source = "src/grokking/runtimes/cudagraph/trainer_zero_cpu.py"
+first = 126
+last = 256
+sha256 = "a5e0b72ebf35e35cea2c5795a4e929307e31fa12faaf31af1d5706fbfe373714"
+
+[[excerpt]]
+target = "src/cgeval/adapters/_src_async_checkpoint.py"
+source = "src/grokking/runtimes/cudagraph/async_checkpoint.py"
+first = 27
+last = 170
+sha256 = "9da8988f7b50f85fc48690359dc4e4115ba34063d69206db18f9081039b5e9fa"
+
+[[excerpt]]
+target = "src/cgeval/adapters/_src_vec_async.py"
+source = "src/grokking/runtimes/cudagraph/vectorized_async.py"
+first = 57
+last = 376
+sha256 = "6f56243f0990134984928d6511422b0f33a6dad59e03cd56c4a3648fcfae92ad"
