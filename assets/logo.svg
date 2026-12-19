@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 290" width="290" height="290" font-family="Helvetica, Arial, sans-serif">
+    <rect width="290" height="290" rx="22" fill="#fdf2f8"/>
+    <path d="M40 85 C110 85 120 140 200 140" stroke="#db2777" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M40 195 C110 195 120 140 200 140" stroke="#7c3aed" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <circle cx="215" cy="140" r="18" fill="#059669"/>
+    <path d="M207 140 l6 7 l11 -13" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="145" y="250" text-anchor="middle" font-size="26" font-weight="700" fill="#831843">cgeval</text>
+</svg>

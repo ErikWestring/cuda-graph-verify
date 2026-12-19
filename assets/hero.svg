@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="240" viewBox="0 0 1020 240" role="img" aria-labelledby="t d">
+  <title id="t">Make it fast. Prove it correct.</title>
+  <desc id="d">Your fast trainer goes through three checks: bit-identical reruns, the GPU's arithmetic within derived error bounds, and one step against a reference. If all pass, it matches the reference: on an RTX 4090 the CUDA-graph trainer with 32 models per graph runs 7.4x eager GPU.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-10%" width="125%" height="135%">
+      <feDropShadow dx="0" dy="5" stdDeviation="3" flood-color="#1f2328" flood-opacity="0.35"/>
+    </filter>
+    <linearGradient id="gg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6e9ed"/>
+    </linearGradient>
+    <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3eefc"/>
+    </linearGradient>
+    <linearGradient id="gk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eafdf0"/><stop offset="1" stop-color="#bfeccb"/>
+    </linearGradient>
+  </defs>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .h { font-size: 24px; font-weight: 600; }
+    .b { font-size: 15px; font-weight: 600; }
+    .l { font-size: 16px; }
+    .s { font-size: 15px; fill: #57606a; }
+    .ok { fill: #1a7f37; font-weight: 600; }
+  </style>
+  <rect width="1020" height="240" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <!-- arrows sit at the box midline y=138 -->
+
+  <text x="510" y="46" text-anchor="middle" class="h">Make it fast. Prove it correct.</text>
+
+  <rect x="30" y="76" width="170" height="124" rx="8" fill="url(#gg)" stroke="#57606a" stroke-width="2.5" filter="url(#sh)"/>
+  <text x="45" y="119" class="b">Your fast trainer</text>
+  <text x="45" y="143" class="s">CUDA graphs,</text>
+  <text x="45" y="161" class="s">batched seeds,</text>
+  <text x="45" y="179" class="s">fast-math kernels</text>
+
+  <line x1="204" y1="138" x2="236" y2="138" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="240" y="76" width="420" height="124" rx="8" fill="url(#gb)" stroke="#0550ae" stroke-width="2.5" filter="url(#sh)"/>
+  <text x="258" y="113" class="l"><tspan class="ok">✓</tspan>  Bit-identical when rerun</text>
+  <text x="258" y="141" class="l"><tspan class="ok">✓</tspan>  GPU arithmetic within derived error bounds</text>
+  <text x="258" y="169" class="l"><tspan class="ok">✓</tspan>  One step matches the reference</text>
+
+  <line x1="664" y1="138" x2="696" y2="138" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="700" y="76" width="290" height="124" rx="8" fill="url(#gk)" stroke="#116329" stroke-width="2.5" filter="url(#sh)"/>
+  <text x="718" y="113" class="b" style="fill:#1a7f37">Matches the reference</text>
+  <text x="718" y="145" class="b">7.4x eager GPU</text>
+  <text x="718" y="167" class="s">RTX 4090, 32 models per graph</text>
+
+</svg>

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="154" height="24">
+<rect x="0.75" y="0.75" width="152.5" height="22.5" rx="6" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.5"/>
+<text x="9" y="16.5" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#0550ae" textLength="136" lengthAdjust="spacingAndGlyphs">vec_bf16_autocast</text>
+</svg>
