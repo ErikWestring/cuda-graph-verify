@@ -1,0 +1,12 @@
+rules:
+  - id: suppression-comment
+    message: >-
+      Suppression comment: fix the cause, or list it with a reason in
+      scripts/suppression_allowlist.json (checked by scripts/check_suppression_allowlist.py).
+    severity: ERROR
+    languages: [python]
+    paths:
+      include:
+        - "src/"
+    pattern-regex: >-
+      (?:type|pyright):\s*ignore(?:\[[^\]\n]*\])?|pyright:\s*(?:basic|strict|off)\b|\bnoqa\b(?::\s*[A-Z]+[0-9]+(?:\s*,\s*[A-Z]+[0-9]+)*)?|\bnosec\b|\bnosemgrep\b(?::\s*[\w.\-]+)?|pragma:\s*no\s*cover

@@ -1,0 +1,4 @@
+{
+  "_comment": "Every suppression comment allowed under src/. All sit in sha-pinned _src_ excerpts that keep the source project's bytes (allow them, keep the code byte-identical). Each one silences a torch stub gap, not a runtime fault. Checked by scripts/check_suppression_allowlist.py; more than 25 entries fails.",
+  "entries": []
+}
