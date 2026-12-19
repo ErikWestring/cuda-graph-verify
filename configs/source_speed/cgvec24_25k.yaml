@@ -1,0 +1,44 @@
+# Source trainer config: vectorized async cudagraph, 24 seeds (batches of 8), 25k steps.
+# Nanda model, metrics and FFT every 10 steps, matmul fp32 ("highest"), no weight-decay spike.
+experiment_id: cgeval_speed_cgvec24_25k
+run_dir: /tmp/cgeval_source_speed/cgvec24_25k
+model:
+  n_layers: 1
+  d_model: 128
+  n_heads: 4
+  d_mlp: 512
+  act_fn: relu
+  normalization_type: none
+  attn_only: false
+  use_attn_result: true
+  use_hook_mlp_in: true
+task:
+  modulus: 113
+  operation: add
+  train_fraction: 0.3
+  data_seed: 0
+optimizer:
+  lr: 1.0e-3
+  beta1: 0.9
+  beta2: 0.98
+  eps: 1.0e-8
+  weight_decay: 1.0
+  gradient_clip: null
+training:
+  total_steps: 25000
+  batch_size: full
+  dtype: float32
+  device: cuda
+  deterministic: true
+  runtime: cudagraph_vectorized_async
+  compile: true
+  matmul_precision: highest
+logging:
+  ckpt_every: 5000
+  scalar_every: 100
+  metrics_every: 100
+  sparse_fft_every: 100
+  dense_mem_window: 0
+gpus:
+  "4090": 1
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]

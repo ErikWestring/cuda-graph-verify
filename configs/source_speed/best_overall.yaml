@@ -1,0 +1,56 @@
+# Best overall FP32 throughput: source trainer config, vectorized async cudagraph (flat-buffer
+# AdamW), 32 seeds in one batch, matmul fp32 ("highest"), 10k steps, weight decay x7 while grokking.
+# The settings of results/speed/vectorized_fp32_32_seeds_10000_steps.md (1872 seed-steps/s, RTX 4090).
+experiment_id: best_overall
+run_dir: /tmp/cgeval_source_speed/best_overall
+model:
+  n_layers: 1
+  d_model: 128
+  n_heads: 4
+  d_mlp: 512
+  act_fn: relu
+  normalization_type: none
+  attn_only: false
+  use_attn_result: true
+  use_hook_mlp_in: true
+task:
+  modulus: 113
+  operation: add
+  train_fraction: 0.3
+  data_seed: 0
+optimizer:
+  lr: 1.0e-3
+  beta1: 0.9
+  beta2: 0.98
+  eps: 1.0e-8
+  weight_decay: 1.0
+  gradient_clip: null
+training:
+  total_steps: 10000
+  batch_size: full
+  dtype: float32
+  device: cuda
+  deterministic: true
+  runtime: cudagraph_vectorized_async
+  compile: true
+  matmul_precision: highest
+  compile_mode: default
+  seeds_per_batch: 32
+logging:
+  ckpt_every: 5000
+  scalar_every: 100
+  metrics_every: 100
+  sparse_fft_every: 100
+  dense_mem_window: 0
+gpus:
+  "4090": 1
+schedule:
+  wd_spike:
+    enabled: true
+    mode: phase
+    start_phase: MEMORIZED
+    end_phase: GROKKED
+    multiplier: 7.0
+
+seeds: [1357, 2468, 3579, 4024, 5050, 3137, 7306, 8903, 9137, 1729, 100, 101, 102, 103, 104, 105,
+        106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121]

@@ -1,0 +1,40 @@
+# Source trainer config: vectorized cudagraph, 32 seeds in one batch, fp32 matmul, 10k steps.
+# A rebuild of a lost 8-seed benchmark config; model and task copied from its sibling config.
+experiment_id: bench_vec_s32_fp32
+run_dir: /tmp/cgeval_source_speed/bench_vec_s32_fp32
+model:
+  n_layers: 1
+  d_model: 128
+  n_heads: 4
+  d_mlp: 512
+  act_fn: relu
+  normalization_type: none
+  attn_only: false
+  use_attn_result: true
+  use_hook_mlp_in: true
+task:
+  modulus: 113
+  operation: add
+  train_fraction: 0.3
+  data_seed: 42
+optimizer:
+  lr: 1.0e-3
+  beta1: 0.9
+  beta2: 0.999
+  eps: 1.0e-8
+  weight_decay: 1.0
+  gradient_clip: null
+training:
+  total_steps: 10000
+  batch_size: full
+  dtype: float32
+  device: cuda
+  deterministic: true
+  runtime: cudagraph_vectorized
+  compile: true
+  compile_mode: default
+  matmul_precision: highest
+seeds: [1357, 2468, 3579, 4024, 5050, 3137, 7306, 8903, 9137, 1729, 100, 101, 102, 103, 104, 105,
+        106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121]
+gpus:
+  "4090": 1
