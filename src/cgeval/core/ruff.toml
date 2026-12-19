@@ -1,0 +1,8 @@
+extend = "../../../pyproject.toml"
+
+[lint.flake8-tidy-imports.banned-api]
+"torch.cuda".msg = "core is device-agnostic"
+"torch.backends".msg = "core is device-agnostic"
+"subprocess".msg = "core does no process work"
+"os.environ".msg = "core reads no environment"
+"pathlib.Path.open".msg = "core does no file I/O"
