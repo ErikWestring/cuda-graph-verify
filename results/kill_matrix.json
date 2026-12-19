@@ -1,0 +1,191 @@
+{
+  "rows": [
+    {
+      "bug": "noise_on_cpu_rerun",
+      "detail": "cpu rerun max ULP 1; onset pairs 0 of 2 seeds",
+      "expected_first_red": "S1_AA_CALIBRATE",
+      "status": "killed"
+    },
+    {
+      "bug": "no_weight_decay",
+      "detail": "largest effect 838.8 x the op margin (kill at 10)",
+      "expected_first_red": "S2_PER_OP",
+      "status": "killed"
+    },
+    {
+      "bug": "wrong_beta2",
+      "detail": "largest effect 115995.9 x the op margin (kill at 10)",
+      "expected_first_red": "S2_PER_OP",
+      "status": "killed"
+    },
+    {
+      "bug": "one_seed_wd_multiplier",
+      "detail": "largest effect 838.9 x the op margin (kill at 10)",
+      "expected_first_red": "S2_PER_OP",
+      "status": "killed"
+    },
+    {
+      "bug": "stale_step_counter",
+      "detail": "largest effect 860601.3 x the op margin (kill at 10)",
+      "expected_first_red": "S2_PER_OP",
+      "status": "killed"
+    },
+    {
+      "bug": "bias_correction_off_by_one",
+      "detail": "largest effect 46922.6 x the op margin (kill at 10)",
+      "expected_first_red": "S2_PER_OP",
+      "status": "killed"
+    },
+    {
+      "bug": "missing_inv_sqrt_d_head",
+      "detail": "largest effect 994773.3 x the op margin (kill at 10)",
+      "expected_first_red": "S2_PER_OP",
+      "status": "killed"
+    },
+    {
+      "bug": "mask_off_by_one",
+      "detail": "largest effect 10165987.1 x the op margin (kill at 10)",
+      "expected_first_red": "S2_PER_OP",
+      "status": "killed"
+    },
+    {
+      "bug": "head_transposed_w_o",
+      "detail": "largest effect 94253.2 x the op margin (kill at 10)",
+      "expected_first_red": "S2_PER_OP",
+      "status": "killed"
+    },
+    {
+      "bug": "single_async_buffer",
+      "detail": "S3 bitwise vs synchronous: clean 0 ulp, planted 1107693417 ulp",
+      "expected_first_red": "S3_BIT_EXACT",
+      "status": "killed"
+    },
+    {
+      "bug": "capture_time_constant_lr",
+      "detail": "S3 bitwise: scheduled vs captured-constant 2928455 ulp, constant-lr run vs captured-constant 0 ulp",
+      "expected_first_red": "S3_BIT_EXACT",
+      "status": "killed"
+    },
+    {
+      "bug": "stale_input_pointer",
+      "detail": "S3 bitwise: correct vs stale 3944213 ulp, untouched vs stale 0 ulp",
+      "expected_first_red": "S3_BIT_EXACT",
+      "status": "killed"
+    },
+    {
+      "bug": "item_in_window",
+      "detail": "clean window passes, planted .item() raises HostSyncError: host synchronisation inside the metric window: called a sync",
+      "expected_first_red": "S3_BIT_EXACT",
+      "status": "killed"
+    },
+    {
+      "bug": "adamw_eps_1e7",
+      "detail": "largest effect 1594.3 x the op margin (kill at 10)",
+      "expected_first_red": "S2_PER_OP",
+      "status": "killed"
+    },
+    {
+      "bug": "wd_off_after_5k",
+      "detail": "largest effect 838.9 x the op margin (kill at 10)",
+      "expected_first_red": "S2_PER_OP",
+      "status": "killed"
+    },
+    {
+      "bug": "attn_scale_uses_d_model",
+      "detail": "largest effect 106807.4 x the op margin (kill at 10)",
+      "expected_first_red": "S2_PER_OP",
+      "status": "killed"
+    },
+    {
+      "bug": "lr_off_by_10pct",
+      "detail": "S4 worst error/bound 16.2 (fails above 1)",
+      "expected_first_red": "S4_ONE_STEP_FP64",
+      "status": "killed"
+    },
+    {
+      "bug": "vec_grads_not_reset",
+      "detail": "S3 bitwise vs fault=None: clean pair 0 ulp, faulted 42359486 ulp",
+      "expected_first_red": "S3_BIT_EXACT",
+      "status": "killed"
+    },
+    {
+      "bug": "vec_cross_seed_leak",
+      "detail": "S3 bitwise vs fault=None, per seed: seeds changed [0] of [0, 1, 2], 1201188 ulp",
+      "expected_first_red": "S3_BIT_EXACT",
+      "status": "killed"
+    },
+    {
+      "bug": "vec_frozen_lr",
+      "detail": "S3 bitwise: scheduled-lr vs frozen 3086399 ulp, constant-lr run vs frozen 0 ulp",
+      "expected_first_red": "S3_BIT_EXACT",
+      "status": "killed"
+    },
+    {
+      "bug": "vec_stale_input_pointer",
+      "detail": "S3 bitwise: in-place load vs stale 480476 ulp, untouched vs stale 0 ulp",
+      "expected_first_red": "S3_BIT_EXACT",
+      "status": "killed"
+    },
+    {
+      "bug": "vec_host_sync_in_window",
+      "detail": "clean window passes, planted .item() raises HostSyncError: host synchronisation inside the metric window: cal",
+      "expected_first_red": "S3_BIT_EXACT",
+      "status": "killed"
+    },
+    {
+      "bug": "vec_rng_baked",
+      "detail": "noise drawn per replay changed 0 of 9 times (graph-safe generator: 9 of 9)",
+      "expected_first_red": "S3_BIT_EXACT",
+      "status": "killed"
+    },
+    {
+      "bug": "vec_tf32_on",
+      "detail": "S3 bitwise vs fault=None: clean pair 0 ulp, faulted 880157 ulp; vs the tf32_on run 0 ulp",
+      "expected_first_red": "S3_BIT_EXACT",
+      "status": "killed"
+    },
+    {
+      "bug": "vec_tf32_matmul_and_cudnn",
+      "detail": "S3 bitwise vs fault=None: clean pair 0 ulp, faulted 880157 ulp; vs the tf32_on run 0 ulp",
+      "expected_first_red": "S3_BIT_EXACT",
+      "status": "killed"
+    },
+    {
+      "bug": "vec_bf16_autocast",
+      "detail": "S3 bitwise vs fault=None: clean pair 0 ulp, faulted 960951 ulp",
+      "expected_first_red": "S3_BIT_EXACT",
+      "status": "killed"
+    },
+    {
+      "bug": "vec_fp16_autocast",
+      "detail": "S3 bitwise vs fault=None: clean pair 0 ulp, faulted 960951 ulp",
+      "expected_first_red": "S3_BIT_EXACT",
+      "status": "killed"
+    },
+    {
+      "bug": "vec_fastmath_matmul",
+      "detail": "S3 bitwise vs fault=None: clean pair 0 ulp, faulted 880157 ulp; vs the tf32_on run 0 ulp",
+      "expected_first_red": "S3_BIT_EXACT",
+      "status": "killed"
+    },
+    {
+      "bug": "vec_near_threshold_math",
+      "detail": "S3 bitwise vs fault=None: clean pair 0 ulp, faulted 546247 ulp; S2 AdamW effect, planted->measured x margin: 0.5->0.7, 2->2.2, 5->5.2, 20->20.2; seen at 20x (kill 10)",
+      "expected_first_red": "S3_BIT_EXACT",
+      "status": "killed"
+    },
+    {
+      "bug": "vec_bit_flip",
+      "detail": "S3 bitwise vs fault=None, per seed: seeds changed [0] of [0, 1, 2], 240238 ulp",
+      "expected_first_red": "S3_BIT_EXACT",
+      "status": "killed"
+    },
+    {
+      "bug": "vec_label_misaligned",
+      "detail": "S3 bitwise vs fault=None: clean pair 0 ulp, faulted 5024404 ulp",
+      "expected_first_red": "S3_BIT_EXACT",
+      "status": "killed"
+    }
+  ],
+  "schema": "kill_matrix/1"
+}

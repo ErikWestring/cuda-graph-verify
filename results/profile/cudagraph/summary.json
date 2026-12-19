@@ -1,0 +1,50 @@
+{
+  "lane": "cudagraph",
+  "window": "2 seeds x 200 steps after one warm-up run",
+  "kernel_launches_per_seed_step": 15.27,
+  "graph_launches_per_seed_step": 1.0,
+  "host_syncs_per_seed_step": 0.4625,
+  "gpu_kernel_instances": 5192,
+  "gpu_kernel_total_ns": 42226866,
+  "kernel_instances": 5192,
+  "kernel_total_ns": 42226866,
+  "kernel_launch_calls": 6108,
+  "graph_launch_calls": 400,
+  "sync_calls": [
+    [
+      "cudaStreamSynchronize",
+      174
+    ],
+    [
+      "cudaDeviceSynchronize",
+      11
+    ]
+  ],
+  "top_kernels": [
+    {
+      "name": "ampere_sgemm_128x128_nt",
+      "instances": 40,
+      "total_ns": 10074240
+    },
+    {
+      "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<float>, std::array<char *, (unsigned long",
+      "instances": 2030,
+      "total_ns": 4273265
+    },
+    {
+      "name": "ampere_sgemm_32x128_tn",
+      "instances": 100,
+      "total_ns": 3228871
+    },
+    {
+      "name": "ampere_sgemm_128x64_tn",
+      "instances": 50,
+      "total_ns": 2849992
+    },
+    {
+      "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::direct_copy_ke",
+      "instances": 440,
+      "total_ns": 2154941
+    }
+  ]
+}

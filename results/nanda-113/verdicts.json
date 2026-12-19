@@ -1,0 +1,300 @@
+[
+  {
+    "stage": 0,
+    "backend": null,
+    "verdict": "pass",
+    "measured": {
+      "problems": 0.0
+    },
+    "thresholds": {
+      "problems": 0.0
+    },
+    "reason": "the environment matches the pin (waived by the caller: clocks_locked, gpu_exclusive)",
+    "duration_s": 0.005407306947745383
+  },
+  {
+    "stage": 1,
+    "backend": null,
+    "verdict": "pass",
+    "measured": {
+      "cpu_rerun_max_ulp": 0.0,
+      "onset_pairs": 0.0
+    },
+    "thresholds": {
+      "cpu_rerun_max_ulp": 0.0
+    },
+    "reason": "cpu rerun max ULP 0; onset pairs 0 of 8 seeds",
+    "duration_s": 1124.6637109979056
+  },
+  {
+    "stage": 2,
+    "backend": "cpu",
+    "verdict": "pass",
+    "measured": {
+      "worst_measured_over_margin": 0.3767718906523559
+    },
+    "thresholds": {
+      "worst_measured_over_margin": 1.0
+    },
+    "reason": "4 device ops within margin on cpu (lane code is S3-S5)",
+    "duration_s": 0.005889854044653475
+  },
+  {
+    "stage": 2,
+    "backend": "eager_gpu",
+    "verdict": "pass",
+    "measured": {
+      "worst_measured_over_margin": 0.4855271378448035
+    },
+    "thresholds": {
+      "worst_measured_over_margin": 1.0
+    },
+    "reason": "4 device ops within margin on cuda (lane code is S3-S5)",
+    "duration_s": 0.008258396992459893
+  },
+  {
+    "stage": 2,
+    "backend": "eager_gpu_tf32",
+    "verdict": "not_applicable",
+    "measured": {},
+    "thresholds": {},
+    "reason": "CHARACTERISED skips S2_PER_OP",
+    "duration_s": 0.0
+  },
+  {
+    "stage": 2,
+    "backend": "cudagraph",
+    "verdict": "pass",
+    "measured": {
+      "worst_measured_over_margin": 0.4855271378448035
+    },
+    "thresholds": {
+      "worst_measured_over_margin": 1.0
+    },
+    "reason": "4 device ops within margin on cuda (lane code is S3-S5)",
+    "duration_s": 0.006897973013110459
+  },
+  {
+    "stage": 2,
+    "backend": "cudagraph_async",
+    "verdict": "pass",
+    "measured": {
+      "worst_measured_over_margin": 0.4855271378448035
+    },
+    "thresholds": {
+      "worst_measured_over_margin": 1.0
+    },
+    "reason": "4 device ops within margin on cuda (lane code is S3-S5)",
+    "duration_s": 0.005420639063231647
+  },
+  {
+    "stage": 2,
+    "backend": "cudagraph_tf32",
+    "verdict": "not_applicable",
+    "measured": {},
+    "thresholds": {},
+    "reason": "CHARACTERISED skips S2_PER_OP",
+    "duration_s": 0.0
+  },
+  {
+    "stage": 2,
+    "backend": "vectorized",
+    "verdict": "pass",
+    "measured": {
+      "worst_measured_over_margin": 0.4855271378448035
+    },
+    "thresholds": {
+      "worst_measured_over_margin": 1.0
+    },
+    "reason": "4 device ops within margin on cuda (lane code is S3-S5)",
+    "duration_s": 0.005094003048725426
+  },
+  {
+    "stage": 3,
+    "backend": "cpu",
+    "verdict": "pass",
+    "measured": {
+      "max_ulp": 0.0,
+      "lane_coupling": 0.0
+    },
+    "thresholds": {
+      "max_ulp": 0.0,
+      "lane_coupling": 0.0
+    },
+    "reason": "cpu vs cpu: max ULP 0; leakage PASS",
+    "duration_s": 1381.0856986190192
+  },
+  {
+    "stage": 3,
+    "backend": "eager_gpu",
+    "verdict": "pass",
+    "measured": {
+      "max_ulp": 0.0,
+      "lane_coupling": 0.0
+    },
+    "thresholds": {
+      "max_ulp": 0.0,
+      "lane_coupling": 0.0
+    },
+    "reason": "eager_gpu vs eager_gpu: max ULP 0; leakage PASS",
+    "duration_s": 117.70311698992737
+  },
+  {
+    "stage": 3,
+    "backend": "eager_gpu_tf32",
+    "verdict": "not_applicable",
+    "measured": {},
+    "thresholds": {},
+    "reason": "CHARACTERISED skips S3_BIT_EXACT",
+    "duration_s": 0.0
+  },
+  {
+    "stage": 3,
+    "backend": "cudagraph",
+    "verdict": "pass",
+    "measured": {
+      "max_ulp": 0.0,
+      "lane_coupling": 0.0
+    },
+    "thresholds": {
+      "max_ulp": 0.0,
+      "lane_coupling": 0.0
+    },
+    "reason": "cudagraph vs cudagraph_async: max ULP 0; leakage PASS",
+    "duration_s": 110.61896724998951
+  },
+  {
+    "stage": 3,
+    "backend": "cudagraph_async",
+    "verdict": "pass",
+    "measured": {
+      "max_ulp": 0.0,
+      "lane_coupling": 0.0
+    },
+    "thresholds": {
+      "max_ulp": 0.0,
+      "lane_coupling": 0.0
+    },
+    "reason": "cudagraph_async vs cudagraph: max ULP 0; leakage PASS",
+    "duration_s": 116.62670838693157
+  },
+  {
+    "stage": 3,
+    "backend": "cudagraph_tf32",
+    "verdict": "not_applicable",
+    "measured": {},
+    "thresholds": {},
+    "reason": "CHARACTERISED skips S3_BIT_EXACT",
+    "duration_s": 0.0
+  },
+  {
+    "stage": 3,
+    "backend": "vectorized",
+    "verdict": "pass",
+    "measured": {
+      "max_ulp": 0.0,
+      "lane_coupling": 0.0
+    },
+    "thresholds": {
+      "max_ulp": 0.0,
+      "lane_coupling": 0.0
+    },
+    "reason": "vectorized vs vectorized: max ULP 0; leakage WARN batched-vs-singleton numeric noise (lanes independent): test_A:seed100:total_param_norm@1000 delta=0.15311050415039062",
+    "duration_s": 30.2073700040346
+  },
+  {
+    "stage": 4,
+    "backend": "cpu",
+    "verdict": "pass",
+    "measured": {
+      "worst_err_over_bound": 0.49998247814424457
+    },
+    "thresholds": {
+      "worst_err_over_bound": 1.0
+    },
+    "reason": "1360 tensors within the arbiter bound at steps [1, 2, 10, 100, 1000]",
+    "duration_s": 624.0720421080478
+  },
+  {
+    "stage": 4,
+    "backend": "eager_gpu",
+    "verdict": "pass",
+    "measured": {
+      "worst_err_over_bound": 0.8444468831991936
+    },
+    "thresholds": {
+      "worst_err_over_bound": 1.0
+    },
+    "reason": "1360 tensors within the arbiter bound at steps [1, 2, 10, 100, 1000]",
+    "duration_s": 33.905234092031606
+  },
+  {
+    "stage": 4,
+    "backend": "eager_gpu_tf32",
+    "verdict": "not_applicable",
+    "measured": {},
+    "thresholds": {},
+    "reason": "CHARACTERISED skips S4_ONE_STEP_FP64",
+    "duration_s": 0.0
+  },
+  {
+    "stage": 4,
+    "backend": "cudagraph",
+    "verdict": "pass",
+    "measured": {
+      "worst_err_over_bound": 0.5126377357410457
+    },
+    "thresholds": {
+      "worst_err_over_bound": 1.0
+    },
+    "reason": "720 tensors within the arbiter bound at steps [1, 2, 10, 100, 1000]; grad.* not graded (this lane's gradient is reconstructed, not measured)",
+    "duration_s": 35.83542420202866
+  },
+  {
+    "stage": 4,
+    "backend": "cudagraph_async",
+    "verdict": "pass",
+    "measured": {
+      "worst_err_over_bound": 0.5126377357410457
+    },
+    "thresholds": {
+      "worst_err_over_bound": 1.0
+    },
+    "reason": "720 tensors within the arbiter bound at steps [1, 2, 10, 100, 1000]; grad.* not graded (this lane's gradient is reconstructed, not measured)",
+    "duration_s": 35.52915518102236
+  },
+  {
+    "stage": 4,
+    "backend": "cudagraph_tf32",
+    "verdict": "not_applicable",
+    "measured": {},
+    "thresholds": {},
+    "reason": "CHARACTERISED skips S4_ONE_STEP_FP64",
+    "duration_s": 0.0
+  },
+  {
+    "stage": 4,
+    "backend": "vectorized",
+    "verdict": "pass",
+    "measured": {
+      "worst_err_over_bound": 0.8443233461404638
+    },
+    "thresholds": {
+      "worst_err_over_bound": 1.0
+    },
+    "reason": "1360 tensors within the arbiter bound at steps [1, 2, 10, 100, 1000]",
+    "duration_s": 34.359934162930585
+  },
+  {
+    "stage": 8,
+    "backend": null,
+    "verdict": "pass",
+    "measured": {
+      "n_verdicts": 23.0,
+      "n_red_lanes": 0.0
+    },
+    "thresholds": {},
+    "reason": "no trainer has a FAIL verdict",
+    "duration_s": 0.0009889589855447412
+  }
+]

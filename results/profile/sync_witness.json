@@ -1,0 +1,58 @@
+{
+  "window": "2 seeds x 50 steps after one warm-up run",
+  "syncs_by_line": {
+    "eager_gpu": {
+      "_src_train_loop.py:210": 1600,
+      "_src_train_loop.py:189": 100,
+      "_src_train_loop.py:218": 100,
+      "_src_train_loop.py:220": 100,
+      "module.py:1374": 36,
+      "_src_model.py:96": 32,
+      "_eager_probe.py:46": 32,
+      "_eager_probe.py:47": 32,
+      "_eager_probe.py:48": 32,
+      "fastmath.py:115": 12,
+      "_src_vectorized.py:321": 2,
+      "_src_train_loop.py:241": 2,
+      "_src_train_loop.py:242": 2,
+      "_eager_probe.py:108": 2,
+      "_eager_probe.py:109": 2,
+      "_eager_probe.py:110": 2,
+      "_eager_probe.py:115": 2,
+      "_eager_probe.py:118": 2,
+      "eager.py:167": 1,
+      "eager.py:168": 1,
+      "eager.py:169": 1,
+      "eager.py:170": 1
+    },
+    "cudagraph": {
+      "module.py:1374": 36,
+      "_src_model.py:96": 32,
+      "_eager_probe.py:46": 32,
+      "_eager_probe.py:47": 32,
+      "_eager_probe.py:48": 32,
+      "_src_capture.py:287": 2,
+      "_src_capture.py:288": 2,
+      "_src_capture.py:289": 2,
+      "_src_capture.py:290": 2,
+      "cudagraph.py:186": 2
+    },
+    "vectorized": {
+      "vectorized.py:157": 96,
+      "module.py:1374": 36,
+      "_src_model.py:96": 32,
+      "_src_vectorized.py:321": 1,
+      "_src_vec_capture.py:187": 1,
+      "_src_vec_capture.py:189": 1,
+      "_src_vec_capture.py:190": 1,
+      "_src_vec_capture.py:191": 1,
+      "_src_vec_capture.py:192": 1,
+      "_src_vec_capture.py:197": 1,
+      "_src_vec_capture.py:198": 1,
+      "_src_vec_capture.py:199": 1,
+      "_src_vec_capture.py:200": 1,
+      "_src_vec_capture.py:201": 1,
+      "vectorized.py:134": 1
+    }
+  }
+}

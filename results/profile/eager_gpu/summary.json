@@ -1,0 +1,53 @@
+{
+  "lane": "eager_gpu",
+  "window": "2 seeds x 200 steps after one warm-up run",
+  "kernel_launches_per_seed_step": 189.51,
+  "graph_launches_per_seed_step": 0.0,
+  "host_syncs_per_seed_step": 19.4925,
+  "gpu_kernel_instances": 77804,
+  "gpu_kernel_total_ns": 1194900980,
+  "window_wall_s": 1.768528335,
+  "kernel_launch_share_of_step": 0.10427035538562632,
+  "kernel_instances": 77804,
+  "kernel_total_ns": 1194900980,
+  "kernel_launch_calls": 75804,
+  "kernel_launch_api_ns": 184405078,
+  "graph_launch_calls": 0,
+  "sync_calls": [
+    [
+      "cudaStreamSynchronize",
+      7796
+    ],
+    [
+      "cudaDeviceSynchronize",
+      1
+    ]
+  ],
+  "top_kernels": [
+    {
+      "name": "void <unnamed>::indexing_backward_kernel<float, (int)4>(const long *, const long *, const T1 *, T1 *, long, long, long, ",
+      "instances": 400,
+      "total_ns": 444753089
+    },
+    {
+      "name": "ampere_sgemm_128x128_nt",
+      "instances": 800,
+      "total_ns": 200961827
+    },
+    {
+      "name": "ampere_sgemm_32x128_tn",
+      "instances": 2000,
+      "total_ns": 64878590
+    },
+    {
+      "name": "ampere_sgemm_128x64_tn",
+      "instances": 810,
+      "total_ns": 44319674
+    },
+    {
+      "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::direct_copy_ke",
+      "instances": 8422,
+      "total_ns": 40330459
+    }
+  ]
+}

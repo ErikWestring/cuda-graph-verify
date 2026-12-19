@@ -1,0 +1,33 @@
+[1mCUDA GRAPH BUG HUNT[0m
+A CUDA graph records one training step and replays it: fast,
+but a mistake often gives [33mno error[0m, only wrong results.
+
+[2mWhat runs: a small transformer learning (a+b) mod 113,[0m
+[2m10 training steps on a real GPU.[0m
+[2mThe test: same start + same data = same results, bit for bit.[0m
+[2mulp = one step between neighbouring float values.[0m
+
+[1mSTEP 1  Correct code, run twice[0m
+  eager GPU    [32m✔ identical   0 ulp apart[0m
+  CUDA graph   [32m✔ identical   0 ulp apart[0m
+
+[1mSTEP 2  Plant a bug, run again, compare[0m
+
+  1. [1mNew data loaded the wrong way[0m
+     [2mx = new   should be   x.copy_(new)[0m
+     [31m✘ CAUGHT   results differ by up to 3,944,213 ulp[0m
+
+  2. [1mLearning rate frozen in the graph[0m
+     [2mthe schedule changes, the graph never sees it[0m
+     [31m✘ CAUGHT   results differ by up to 2,928,455 ulp[0m
+
+  3. [1mOne log buffer reused[0m
+     [2mlater results overwrite earlier ones[0m
+     [31m✘ CAUGHT   results differ by up to 1,107,693,417 ulp[0m
+
+  4. [1mCPU peeks at the GPU mid-loop[0m
+     [2mone .item() call stalls every step[0m
+     [31m✘ CAUGHT   stopped with an error[0m
+
+[1mRESULT[0m  [32m2 of 2 correct runs identical[0m
+        [32m4 of 4 planted bugs caught[0m
